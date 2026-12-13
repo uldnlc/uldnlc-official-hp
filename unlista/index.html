@@ -248,17 +248,118 @@ footer .logo{font-size:30px}
 }
 footer .loc{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.32em;color:var(--mute);margin-top:10px}
 @media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero .up{opacity:1!important;transform:none!important}}
+
+/* ===== motion & strengths (2026-12-13) ===== */
+.prog{position:fixed;top:0;left:0;right:0;height:2px;z-index:50;background:linear-gradient(90deg,var(--accent),var(--accent-ink));transform:scaleX(var(--p,0));transform-origin:left;pointer-events:none}
+.hero .fx{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(112deg,transparent 38%,rgba(255,255,255,.42) 50%,transparent 62%);background-size:260% 100%;animation:sweep 8s ease-in-out infinite;mix-blend-mode:soft-light}
+.hero .fx::after{content:"";position:absolute;inset:0;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes sweep{0%{background-position:120% 0}55%,100%{background-position:-60% 0}}
+.hero .in{z-index:2}
+.hero h1 .ch{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(35%) scale(1.08);animation:chin 1.2s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes chin{to{opacity:1;filter:blur(0);transform:none}}
+.badge{position:absolute;z-index:2;right:6vw;bottom:96px;width:132px;height:132px;display:grid;place-items:center;text-decoration:none;color:var(--fg)}
+.badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 22s linear infinite}
+.badge text{font-family:"Montserrat",sans-serif;font-size:8.6px;letter-spacing:.2em;fill:currentColor}
+.badge span{width:44px;height:44px;border-radius:50%;background:var(--fg);color:var(--bg);display:grid;place-items:center;font-family:"Montserrat",sans-serif;transition:transform .4s}
+.badge:hover span{transform:scale(1.12)}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:760px){.badge{right:14px;bottom:auto;top:14px;width:92px;height:92px}.badge span{width:32px;height:32px;font-size:13px}}
+/* strengths */
+.why{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--fg)}
+.why>div{position:relative;padding:44px 36px 44px 0;border-bottom:1px solid var(--line)}
+.why>div:nth-child(odd){border-right:1px solid var(--line)}
+.why>div:nth-child(even){padding-left:36px;padding-right:0}
+.why .no{font-family:"Montserrat",sans-serif;font-size:11px;letter-spacing:.3em;color:var(--accent-ink)}
+.why .big{font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(56px,7.4vw,104px);line-height:.95;white-space:nowrap;letter-spacing:.02em;margin:10px 0 18px;background:linear-gradient(100deg,var(--fg) 0%,var(--fg) 40%,var(--accent) 50%,var(--fg) 60%,var(--fg) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sheen 6s ease-in-out infinite}
+.why>div:nth-child(2) .big{animation-delay:1.5s}.why>div:nth-child(3) .big{animation-delay:3s}.why>div:nth-child(4) .big{animation-delay:4.5s}
+@keyframes sheen{0%{background-position:120% 0}50%,100%{background-position:-30% 0}}
+.why h3{font-size:clamp(20px,2.3vw,26px);font-weight:500;margin:0 0 10px;line-height:1.55}
+.why p{font-size:15px;color:var(--sub);margin:0;max-width:30em}
+.why>div::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:0;background:var(--accent-ink);transition:width 1.2s cubic-bezier(.2,.7,.2,1) .3s}
+.why>div.on::after{width:100%}
+@media(max-width:760px){.why{grid-template-columns:1fr}.why>div,.why>div:nth-child(even),.why>div:nth-child(odd){padding:34px 0;border-right:0}.why .big{font-size:72px}}
+/* headings & images reveal */
+.js .who.rv .pics img{transform:scale(1.16);transition:transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .who.rv.on .pics img{transform:scale(1)}
+.js .who.rv.on:hover .pics img{transform:scale(1.04)}
+/* card spotlight */
+.who{position:relative}
+.who::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(380px circle at var(--mx,50%) var(--my,30%),rgba(184,138,116,.16),transparent 60%);opacity:0;transition:opacity .4s}
+.who:hover::after{opacity:1}
+/* buttons */
+.btn.line{position:relative;overflow:hidden;isolation:isolate;gap:14px;padding:14px 14px 14px 24px;background:linear-gradient(90deg,var(--accent-ink),var(--accent-ink)) no-repeat 0 0/0% 100%,var(--fg);box-shadow:0 12px 30px -14px rgba(59,51,45,.7);transition:background-size .55s cubic-bezier(.2,.7,.2,1),transform .3s,box-shadow .3s}
+.btn.line:hover{background-size:100% 100%;transform:translateY(-3px);box-shadow:0 18px 36px -14px rgba(148,99,77,.75)}
+.btn.line::before{flex:none;width:8px;height:8px;animation:ping 2.2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(6,199,85,.65)}70%,100%{box-shadow:0 0 0 10px rgba(6,199,85,0)}}
+.btn.line::after,header.top nav a.cta::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.3) 50%,transparent 65%);transform:translateX(-130%);animation:shine 4.2s ease-in-out infinite}
+@keyframes shine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+.btn .go{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:50%;border:1px solid rgba(248,243,236,.5);font-family:"Montserrat",sans-serif;font-size:14px;transition:transform .45s cubic-bezier(.2,.7,.2,1),background .3s,color .3s}
+.btn.line:hover .go{transform:rotate(-45deg);background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.btn:not(.line){position:relative;overflow:hidden;isolation:isolate}
+.btn:not(.line)::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--fg);transform:scaleX(0);transform-origin:right;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.btn:not(.line):hover{color:var(--bg)}
+.btn:not(.line):hover::before{transform:scaleX(1);transform-origin:left}
+header.top nav a.cta{position:relative;overflow:hidden;isolation:isolate}
+/* news toggle */
+.news li.old{display:none}
+.news.all li.old{display:grid;animation:up .6s cubic-bezier(.2,.7,.2,1) both}
+.news-toggle{margin-top:20px;display:inline-flex;align-items:center;gap:12px;background:none;border:1px solid var(--fg);color:var(--fg);padding:12px 22px;font-family:inherit;font-size:13px;letter-spacing:.08em;cursor:pointer;transition:background .3s,color .3s}
+.news-toggle:hover{background:var(--fg);color:var(--bg)}
+.news-toggle .pl{font-family:"Montserrat",sans-serif;transition:transform .4s}
+.news-toggle[aria-expanded="true"] .pl{transform:rotate(45deg)}
+@media (prefers-reduced-motion: reduce){.js h2.rv{clip-path:none!important}.hero h1 .ch{opacity:1!important;filter:none!important;transform:none!important}.why .big{color:var(--fg);background:none}}
+
+/* tap feedback (2026-12-13) */
+.btn,.news-toggle,header.top nav a.cta{-webkit-tap-highlight-color:transparent}
+.btn.line.tap{background-size:100% 100%;transform:scale(.96)}
+.btn.line.tap .go{transform:rotate(-45deg);background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.btn:not(.line).tap{color:var(--bg);transform:scale(.97)}
+.btn:not(.line).tap::before{transform:scaleX(1);transform-origin:left}
+.btn:active{transform:scale(.96)}
+.rip{position:absolute;z-index:-1;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:rgba(255,255,255,.45);pointer-events:none;animation:rip .7s ease-out forwards}
+.btn:not(.line) .rip{background:rgba(184,138,116,.45)}
+@keyframes rip{to{transform:scale(28);opacity:0}}
+
+/* ===== rich layer (2026-12-13) ===== */
+section{position:relative;overflow:hidden}
+section>.wrap{position:relative;z-index:1}
+.ghost{position:absolute;right:-2vw;top:40px;z-index:0;font-family:"Cormorant Garamond",serif;font-weight:500;font-size:clamp(110px,20vw,300px);line-height:.8;letter-spacing:.04em;white-space:nowrap;color:transparent;-webkit-text-stroke:1px rgba(59,51,45,.10);pointer-events:none;user-select:none;will-change:transform}
+@media(max-width:760px){.ghost{font-size:120px;top:24px;right:-24px}}
+.ghost-foot{font-family:"Cormorant Garamond",serif;font-size:clamp(90px,19vw,260px);line-height:.9;letter-spacing:.12em;color:transparent;-webkit-text-stroke:1px rgba(59,51,45,.14);margin:24px 0 8px;white-space:nowrap;overflow:hidden}
+/* aurora */
+.hero::before,#why::before{content:"";position:absolute;inset:-20%;z-index:0;pointer-events:none;background:radial-gradient(40% 35% at 20% 30%,rgba(214,182,160,.38),transparent 70%),radial-gradient(35% 30% at 80% 70%,rgba(196,170,150,.30),transparent 70%),radial-gradient(30% 30% at 60% 20%,rgba(255,255,255,.6),transparent 70%);filter:blur(30px);animation:aur 22s ease-in-out infinite alternate}
+.hero::before{z-index:1;mix-blend-mode:soft-light}
+@keyframes aur{0%{transform:translate(0,0) rotate(0)}50%{transform:translate(4%,-3%) rotate(6deg)}100%{transform:translate(-3%,4%) rotate(-4deg)}}
+/* richer reveal */
+.js .rv{filter:blur(10px);transform:translateY(40px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.on{filter:none}
+/* header on scroll */
+header.top{transition:background .4s,box-shadow .4s}
+header.top.sc{background:rgba(248,243,236,.78);box-shadow:0 10px 30px -18px rgba(59,51,45,.35)}
+/* card 3D */
+.two{perspective:1200px}
+.who{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.2,1),border-color .35s,box-shadow .5s}
+.who:hover{box-shadow:0 30px 60px -30px rgba(90,70,50,.35)}
+.pics{overflow:hidden}
+.pics img{will-change:transform}
+/* why cells hover */
+.why>div{transition:background .5s}
+.why>div:hover{background:rgba(255,253,249,.55)}
+.why>div:hover .big{animation-duration:2.4s}
 </style>
 </head>
 <body>
 <script>document.documentElement.classList.add('js')</script>
+<div class="prog" aria-hidden="true"></div>
 <header class="top"><div class="wrap">
 <a class="logo" href="#">UNLISTA</a>
-<nav><a href="#news">NEWS</a><a href="#foryou">CASTING</a><a href="#how">HOW</a><a href="#trust">TRUST</a><a href="#qa">Q&amp;A</a><a class="cta" href="#apply">応募する</a></nav>
+<nav><a href="#why">WHY</a><a href="#news">NEWS</a><a href="#foryou">CASTING</a><a href="#how">HOW</a><a href="#trust">TRUST</a><a href="#qa">Q&amp;A</a><a class="cta" href="#apply">応募する</a></nav>
 </div></header>
 <div class="hero">
 <div class="meta"><span>MODEL &amp; CREATOR CASTING</span><span>TOKYO — JAPAN</span></div>
-<img alt="白いスタジオに立つモデルのモノクロのイメージ写真（AI生成）" class="bg" src="img/ai_hero.jpg"/>
+<img alt="白いスタジオに立つモデルのモノクロのイメージ写真（AI生成）" class="bg" data-par="0.22" src="img/ai_hero.jpg"/>
+<div class="fx"></div>
+<a class="badge" href="#why" aria-label="UNLISTAの強みを見る"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0" id="cpath"></path></defs><text><textPath href="#cpath" textLength="292">NOW CASTING ✦ BE THE FIRST SCENE ✦ </textPath></text></svg><span>↓</span></a>
 <div class="in">
 <div class="mono up" style="color:var(--accent-ink);animation-delay:.2s">NEW TALENT AGENCY</div>
 <h1 class="up" style="animation-delay:.35s">UNLISTA</h1>
@@ -271,19 +372,29 @@ footer .loc{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.3
 <div class="credit mono">AI-GENERATED IMAGE</div>
 <div class="scroll"></div>
 </div>
-<section id="news"><div class="wrap">
+<section id="why"><span class="ghost" aria-hidden="true" data-par="0.12">WHY</span><div class="wrap">
+<h2 class="rv">Why UNLISTA</h2><p class="sub rv">ほかと<wbr>違う、<wbr>4つの<wbr>こと</p>
+<div class="why">
+<div class="rv"><span class="no">01</span><div class="big" data-t="DIRECT">DIRECT</div><h3>制作の<wbr>現場と、<wbr>直接つながる。</h3><p>運営は<wbr>映像制作スタジオ。<wbr>テレビ番組制作の<wbr>現場出身の<wbr>ディレクターを<wbr>含む、<wbr>実際に<wbr>撮影する<wbr>私たちが探しています。<wbr>企業との<wbr>交渉や<wbr>契約も、<wbr>すべて<wbr>私たちが<wbr>引き受けます。</p></div>
+<div class="rv"><span class="no">02</span><div class="big" data-t="¥0">¥0</div><h3>登録料・レッスン料は、<wbr>ゼロ。</h3><p>応募・登録・面談・<wbr>お仕事の<wbr>ご紹介まで、<wbr>費用は<wbr>一切かかりません。<wbr>宣材写真の<wbr>撮影費などを<wbr>求める<wbr>こともありません。</p></div>
+<div class="rv"><span class="no">03</span><div class="big" data-t="OPEN">OPEN</div><h3>専属契約なし。<wbr>掛け持ちOK。</h3><p>ほかの<wbr>お仕事や<wbr>活動は、<wbr>そのまま<wbr>続けられます。<wbr>事務所に<wbr>所属している方は、<wbr>所属先との<wbr>契約を<wbr>ご確認ください。</p></div>
+<div class="rv"><span class="no">04</span><div class="big" data-t="FIRST">FIRST</div><h3>未経験から、<wbr>最初の<wbr>お仕事へ。</h3><p>経歴や<wbr>実績は<wbr>問いません。<wbr>スマホで<wbr>撮った<wbr>写真2枚から<wbr>応募できます。</p></div>
+</div>
+</div></section>
+<section id="news"><span class="ghost" aria-hidden="true" data-par="0.12">NEWS</span><div class="wrap">
 <h2 class="rv">News</h2><p class="sub rv">お知らせ</p>
 <ul class="news rv">
 <li><time datetime="2026-12-13">2026.12.13</time><span class="cat">CASTING</span><p>番組や<wbr>SNS動画の<wbr>MC・リポーター・ナレーター<wbr>（PRESENTER）の<wbr>募集を<wbr>始めました。<a class="more" href="#cast-presenter">詳細 →</a></p></li>
 <li><time datetime="2026-12-13">2026.12.13</time><span class="cat">CASTING</span><p>ショートドラマに<wbr>出演する<wbr>モデル・俳優の<wbr>募集を<wbr>始めました。<a class="more" href="#cast-drama">詳細 →</a></p></li>
 <li><time datetime="2026-12-13">2026.12.13</time><span class="cat">CASTING</span><p>旅・グルメ・<wbr>ひとり時間を<wbr>発信する方の<wbr>募集を<wbr>始めました。<a class="more" href="#cast-creator">詳細 →</a></p></li>
-<li><time datetime="2026-12-12">2026.12.12</time><span class="cat">CASTING</span><p>「宿・レジャー・旅の<wbr>発信者」と<wbr>「映像モデル・被写体」の<wbr>募集を<wbr>始めました。<a class="more" href="#foryou">詳細 →</a></p></li>
-<li><time datetime="2026-12-11">2026.12.11</time><span class="cat">INFO</span><p>お問い<wbr>合わせの<wbr>窓口を、<wbr>公式LINEと<wbr>公式アカウントの<wbr>DMの<wbr>2つにしました。<a class="more" href="#trust">詳細 →</a></p></li>
-<li><time datetime="2026-12-10">2026.12.10</time><span class="cat">INFO</span><p>UNLISTAの<wbr>公式サイトを<wbr>公開しました。</p></li>
+<li class="old"><time datetime="2026-12-12">2026.12.12</time><span class="cat">CASTING</span><p>「宿・レジャー・旅の<wbr>発信者」と<wbr>「映像モデル・被写体」の<wbr>募集を<wbr>始めました。<a class="more" href="#foryou">詳細 →</a></p></li>
+<li class="old"><time datetime="2026-12-11">2026.12.11</time><span class="cat">INFO</span><p>お問い<wbr>合わせの<wbr>窓口を、<wbr>公式LINEと<wbr>公式アカウントの<wbr>DMの<wbr>2つにしました。<a class="more" href="#trust">詳細 →</a></p></li>
+<li class="old"><time datetime="2026-12-10">2026.12.10</time><span class="cat">INFO</span><p>UNLISTAの<wbr>公式サイトを<wbr>公開しました。</p></li>
 </ul>
+<button class="news-toggle rv" type="button" aria-expanded="false"><span class="pl">＋</span><span class="tx">過去のお知らせをすべて見る（3件）</span></button>
 <p class="mono updated">LAST UPDATED — 2026.12.13</p>
 </div></section>
-<section id="how"><div class="wrap">
+<section id="how"><span class="ghost" aria-hidden="true" data-par="0.12">HOW</span><div class="wrap">
 <h2 class="rv">How it works</h2><p class="sub rv">UNLISTAの<wbr>仕組み</p>
 <div class="diagram rv">
 <div class="node"><b>CLIENT</b><span>企業・施設・ブランド</span></div>
@@ -293,13 +404,8 @@ footer .loc{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.3
 <div class="node"><b>YOU</b><span>モデル・発信者</span><em>撮影・出演に<wbr>集中<br/>企業との<wbr>交渉は<wbr>不要</em></div>
 </div>
 <p class="small rv" style="margin-top:12px">契約の<wbr>相手は、<wbr>全て<wbr>運営元です。<br/>報酬は、<wbr>撮影の<wbr>翌月末に<wbr>運営元から<wbr>お振り込みします。<br/>報酬・交通費などの<wbr>条件は、<wbr>お仕事ごとに<wbr>事前に<wbr>書面で<wbr>お伝えします。</p>
-<div class="reasons">
-<div class="rv"><h3>未経験・フリーランスを<wbr>応援</h3><p>経歴・実績・所属は<wbr>問いません。<br/>これから<wbr>頑張りたい<wbr>人の<wbr>入口です。</p></div>
-<div class="rv"><h3>映像制作スタジオが<wbr>運営</h3><p>テレビ番組制作の<wbr>現場出身の<wbr>ディレクターを<wbr>含む、<wbr>撮る<wbr>人たちが探しています。</p></div>
-<div class="rv"><h3>登録費用ゼロ・専属契約なし</h3><p>登録に<wbr>関する<wbr>費用は<wbr>一切かかりません。<br/>他の<wbr>お仕事や<wbr>活動も、<wbr>自由に<wbr>続けられます。</p></div>
-</div>
 </div></section>
-<section id="foryou"><div class="wrap">
+<section id="foryou"><span class="ghost" aria-hidden="true" data-par="0.12">CASTING</span><div class="wrap">
 <h2 class="rv">Now Casting</h2><p class="sub rv">募集中の<wbr>お仕事</p>
 <div class="two">
 <div class="who rv" id="cast-model">
@@ -360,7 +466,7 @@ footer .loc{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.3
 <p class="small rv" style="margin-top:14px">報酬の<wbr>金額は<wbr>目安です。<wbr>拘束時間や<wbr>お仕事の<wbr>内容、<wbr>使い方<wbr>（<wbr>広告配信や<wbr>掲載期間）に<wbr>よって<wbr>変わる<wbr>ため、<wbr>お仕事ごとに<wbr>契約の<wbr>前に<wbr>ご相談して<wbr>決めます。交通費は<wbr>実費を<wbr>別に<wbr>お支払いします。<br/>報酬・交通費などの<wbr>条件は、<wbr>どの<wbr>お仕事も<wbr>事前に<wbr>書面で<wbr>お伝えします。<wbr>契約の<wbr>相手は、<wbr>すべて<wbr>運営元です。</p>
 <p class="mono cap">人物の<wbr>写真は<wbr>AIで<wbr>生成した<wbr>イメージです。<wbr>実在の<wbr>登録者では<wbr>ありません。</p>
 </div></section>
-<section id="trust"><div class="wrap">
+<section id="trust"><span class="ghost" aria-hidden="true" data-par="0.12">TRUST</span><div class="wrap">
 <h2 class="rv">Trust</h2><p class="sub rv">UNLISTAが、<wbr>しない<wbr>こと</p>
 <div class="dont">
 <div class="rv">登録料・レッスン料・宣材写真代などを<wbr>求める<wbr>こと</div>
@@ -383,7 +489,7 @@ footer .loc{font-family:"Montserrat",sans-serif;font-size:10px;letter-spacing:.3
 <div><p>応募は、<wbr>公式LINEから。</p><span class="small">名前・年齢・身長と、<wbr>写真2枚を<wbr>送るだけです。<br/>返信は<wbr>平日<wbr>（月〜金）<wbr>10:00〜20:00です。</span></div>
 <a class="btn line" href="https://lin.ee/3qY0Rad" rel="noopener" target="_blank">公式LINEで<wbr>応募する</a>
 </div></div>
-<section id="apply"><div class="wrap">
+<section id="apply"><span class="ghost" aria-hidden="true" data-par="0.12">APPLY</span><div class="wrap">
 <h2 class="rv">Apply</h2><p class="sub rv">応募の流れ</p>
 <div class="steps">
 <div class="rv"><span class="en">01</span><h3>応募</h3><p>公式LINEで<wbr>送るだけ。<br/>DMでも<wbr>受け付けます。</p></div>
@@ -421,7 +527,7 @@ Instagramアカウント：
 <div class="hours"><b>LINE REPLY HOURS</b><span>公式LINEの<wbr>返信<wbr>時間：<strong>平日<wbr>（月〜金）<wbr>10:00〜20:00</strong></span><span class="small">土日祝は、<wbr>原則と<wbr>して<wbr>返信していません。<wbr>届いた<wbr>メッセージは、<wbr>平日に<wbr>順番に<wbr>返信します。</span></div>
 <p class="small" style="margin-top:12px">送る<wbr>前に、<wbr>下の<wbr>「個人情報の<wbr>取り扱い」を<wbr>ご確認ください。</p>
 </div></section>
-<section id="qa"><div class="wrap">
+<section id="qa"><span class="ghost" aria-hidden="true" data-par="0.12">Q&amp;A</span><div class="wrap">
 <h2 class="rv">Q&amp;A</h2><p class="sub rv">よく<wbr>ある<wbr>ご質問</p>
 <div class="rv">
 <details><summary>サービス利用に<wbr>費用は<wbr>かかりますか？</summary><div class="a">かかりません。<br/>応募・登録・相談・<wbr>お仕事の<wbr>ご依頼に、<wbr>費用は<wbr>一切かかりません。<br/>登録料・レッスン料・所属費用・宣材写真の<wbr>撮影費などを<wbr>請求する<wbr>こともありません。</div></details>
@@ -443,7 +549,7 @@ Instagramアカウント：
 </div></details>
 </div>
 </div></section>
-<section id="company"><div class="wrap">
+<section id="company"><span class="ghost" aria-hidden="true" data-par="0.12">STUDIO</span><div class="wrap">
 <h2 class="rv">Company</h2><p class="sub rv">運営に<wbr>ついて<wbr> ― 見えない<wbr>熱量を、<wbr>可視化する。</p>
 <dl class="info rv">
 <div><dt>運営</dt><dd>ULDNLC<wbr>（ウルドネルク）<br/>映像制作から<wbr>SNS運用、<wbr>マーケティングまでを<wbr>一貫して<wbr>支援する<wbr>制作スタジオです。</dd></div>
@@ -462,7 +568,7 @@ Instagramアカウント：
 </div>
 </div></section>
 <footer>
-<div class="logo">UNLISTA</div>
+<div class="logo">UNLISTA</div><div class="ghost-foot" aria-hidden="true">UNLISTA</div>
 <p class="en" style="color:var(--fg);font-size:14px">Be the First Scene.</p>
 <p class="loc">MODEL &amp; CREATOR CASTING ／ TOKYO</p>
 <p class="mono">LAST UPDATED — 2026.12.13</p>
@@ -485,5 +591,57 @@ Instagramアカウント：
   check();
 })();
 </script>
+<script>
+(()=>{
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const h1=document.querySelector('.hero h1');
+  if(h1&&!rm){const t=h1.textContent;h1.setAttribute('aria-label',t);h1.innerHTML=[...t].map((c,i)=>`<span class="ch" aria-hidden="true" style="animation-delay:${.45+i*.08}s">${c}</span>`).join('');}
+  document.querySelectorAll('.btn.line').forEach(b=>{const g=document.createElement('span');g.className='go';g.setAttribute('aria-hidden','true');g.textContent='→';b.appendChild(g);});
+  const pr=document.querySelector('.prog');
+  const prog=()=>{const d=document.documentElement;pr.style.setProperty('--p',(scrollY/Math.max(1,d.scrollHeight-innerHeight)).toFixed(4));};
+  addEventListener('scroll',prog,{passive:true});prog();
+  document.querySelectorAll('.who').forEach(c=>c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px');}));
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches&&!rm){
+    document.querySelectorAll('.btn.line,.badge').forEach(b=>{
+      b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();const x=(e.clientX-r.left-r.width/2)*.18,y=(e.clientY-r.top-r.height/2)*.28;b.style.translate=`${x}px ${y}px`;});
+      b.addEventListener('pointerleave',()=>{b.style.translate='';});
+    });
+  }
+  const nt=document.querySelector('.news-toggle'),nl=document.querySelector('ul.news');
+  if(nt){const tx=nt.querySelector('.tx'),orig=tx.textContent;nt.addEventListener('click',()=>{const o=nl.classList.toggle('all');nt.setAttribute('aria-expanded',o);tx.textContent=o?'閉じる':orig;if(!o)document.getElementById('news').scrollIntoView({behavior:'smooth'});});}
+})();
+</script>
 
 
+<script>
+(()=>{document.querySelectorAll('.btn,header.top nav a.cta').forEach(b=>{
+  b.addEventListener('pointerdown',e=>{b.classList.add('tap');const r=b.getBoundingClientRect(),d=document.createElement('span');d.className='rip';d.style.left=(e.clientX-r.left)+'px';d.style.top=(e.clientY-r.top)+'px';b.appendChild(d);setTimeout(()=>d.remove(),750);});
+  const off=()=>setTimeout(()=>b.classList.remove('tap'),220);['pointerup','pointerleave','pointercancel'].forEach(t=>b.addEventListener(t,off));
+});})();
+</script>
+<script>
+(()=>{
+ const rm=matchMedia('(prefers-reduced-motion: reduce)').matches; if(rm)return;
+ const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+ const hdr=document.querySelector('header.top');
+ const par=[...document.querySelectorAll('[data-par]')];
+ const imgs=[...document.querySelectorAll('.who .pics img')];
+ imgs.forEach(i=>i.style.scale='1.12');
+ let tick=false;
+ const run=()=>{tick=false;const h=innerHeight;
+  hdr.classList.toggle('sc',scrollY>20);
+  par.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const k=+el.dataset.par;el.style.translate=`0 ${(-(r.top)*k).toFixed(1)}px`;});
+  imgs.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>h)return;const t=((r.top+r.height/2)-h/2)/h;el.style.translate=`0 ${(t*-7).toFixed(2)}%`;});
+ };
+ addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(run)}},{passive:true});run();
+ if(fine){
+  document.querySelectorAll('.who').forEach(c=>{
+   c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();const x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`translateY(-6px) rotateX(${(-y*5).toFixed(2)}deg) rotateY(${(x*5).toFixed(2)}deg)`;});
+   c.addEventListener('pointerleave',()=>{c.style.transform='';});
+  });
+  const hin=document.querySelector('.hero .in'),hero=document.querySelector('.hero');
+  hero.addEventListener('pointermove',e=>{const x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;hin.style.translate=`${(x*-14).toFixed(1)}px ${(y*-10).toFixed(1)}px`;});
+  hero.addEventListener('pointerleave',()=>{hin.style.translate='';});
+ }
+})();
+</script>
