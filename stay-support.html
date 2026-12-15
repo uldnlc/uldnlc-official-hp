@@ -57,6 +57,9 @@
         .st-cards { display: grid; gap: 1px; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.12); }
         .st-cards-3 { grid-template-columns: repeat(3, 1fr); }
         .st-cards-4 { grid-template-columns: repeat(2, 1fr); }
+        .st-fig-caption { margin: 12px 0 0; font-size: 0.62rem; letter-spacing: 0.5px; opacity: 0.55; text-align: right; }
+        .st-fig { position: relative; margin: -30px -24px 22px; aspect-ratio: 3 / 2; overflow: hidden; background: #111; }
+        .st-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
         .st-cards > div { background: #0b0b0b; padding: 30px 24px; }
         .st-quote { font-size: 0.9rem; line-height: 1.9; margin: 0; letter-spacing: 1px; }
         .st-cards:not(.st-cards-num) > div { display: flex; align-items: center; justify-content: center; text-align: center; min-height: 150px; box-sizing: border-box; }
@@ -134,6 +137,7 @@
             .st-approach, .st-case { grid-template-columns: 1fr; gap: 30px; }
             .st-note-c { text-align: left; }
             .st-cards:not(.st-cards-num) > div { min-height: 0; padding: 26px 20px; }
+            .st-fig { margin: -30px -24px 20px; }
             .st-cta-box { padding: 40px 20px; margin-bottom: 80px; }
             .st-cta-t { font-size: 1.05rem; }
             .st-cta-box .st-body { text-align: left; }
@@ -307,11 +311,12 @@
                 <p class="st-h-en">STRENGTHS</p>
                 <h2 class="st-h">選ばれている理由</h2>
                 <div class="st-cards st-cards-4 st-cards-num">
-                    <div><span class="st-step-n">01</span><p class="st-step-t">1回の訪問で、<br>動画と写真をそろえる</p><p class="st-step-d">業務用の撮影機材を自社で持っています。1日の撮影で、SNS 用の動画と掲載用の写真を同時に仕上げます。</p></div>
-                    <div><span class="st-step-n">02</span><p class="st-step-t">公開前に、<br>映像のプロが確認する</p><p class="st-step-d">テレビ番組制作の現場出身のディレクターが、公開前に1本ずつ確認します。</p></div>
-                    <div><span class="st-step-n">03</span><p class="st-step-t">発信者の力も、<br>まとめて手配する</p><p class="st-step-d">宿や旅を発信するインフルエンサーやモデルを、自社のキャスティング（UNLISTA）からご提案し、コラボ投稿まで手配します。投稿には「PR」と表記します。</p></div>
-                    <div><span class="st-step-n">04</span><p class="st-step-t">撮って<br>終わりにしない</p><p class="st-step-d">公開後の反応と予約の動きを確かめ、次の撮影と投稿に反映します。</p></div>
+                    <div><figure class="st-fig"><img src="img/strength-01.jpg" alt="古民家の客室での撮影機材のイメージ" width="1200" height="800" loading="lazy" decoding="async"></figure><span class="st-step-n">01</span><p class="st-step-t">1回の訪問で、<br>動画と写真をそろえる</p><p class="st-step-d">業務用の撮影機材を自社で持っています。1日の撮影で、SNS 用の動画と掲載用の写真を同時に仕上げます。</p></div>
+                    <div><figure class="st-fig"><img src="img/strength-02.jpg" alt="縦型動画を確認する編集デスクのイメージ" width="1200" height="800" loading="lazy" decoding="async"></figure><span class="st-step-n">02</span><p class="st-step-t">公開前に、<br>映像のプロが確認する</p><p class="st-step-d">テレビ番組制作の現場出身のディレクターが、公開前に1本ずつ確認します。</p></div>
+                    <div><figure class="st-fig"><img src="img/strength-03.jpg" alt="古民家の宿の縁側でリールを撮る発信者のイメージ" width="1200" height="800" loading="lazy" decoding="async"></figure><span class="st-step-n">03</span><p class="st-step-t">発信者の力も、<br>まとめて手配する</p><p class="st-step-d">宿や旅を発信するインフルエンサーやモデルを、自社のキャスティング（UNLISTA）からご提案し、コラボ投稿まで手配します。投稿には「PR」と表記します。</p></div>
+                    <div><figure class="st-fig"><img src="img/strength-04.svg" alt="投稿ごとの反応を確かめ、次の撮影に反映する流れの図" width="1200" height="800" loading="lazy" decoding="async"></figure><span class="st-step-n">04</span><p class="st-step-t">撮って<br>終わりにしない</p><p class="st-step-d">公開後の反応と予約の動きを確かめ、次の撮影と投稿に反映します。</p></div>
                 </div>
+                <p class="st-fig-caption">※掲載している画像はイメージです（AIで生成しています）。</p>
             </section>
 
             <!-- MID CTA -->
