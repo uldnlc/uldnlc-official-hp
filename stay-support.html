@@ -44,8 +44,6 @@
         .st-btn:hover { background: #ccc; border-color: #ccc; box-shadow: 0 0 22px rgba(255,255,255,0.35); }
         .st-link { color: #fff; font-size: 0.8rem; letter-spacing: 1px; border-bottom: 1px solid rgba(255,255,255,0.4); padding-bottom: 2px; transition: 0.3s; }
         .st-link:hover { border-bottom-color: #fff; }
-        .st-camp-badge { margin: 30px 0 0; font-size: 0.78rem; letter-spacing: 1px; opacity: 0.85; }
-        .st-camp-badge span:not(.wj) { border: 1px solid rgba(255,255,255,0.5); padding: 3px 10px; margin-right: 12px; font-size: 0.7rem; letter-spacing: 2px; }
         .st-wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
         .st-sec { margin: 0 0 110px; }
         .st-h-en { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; letter-spacing: 4px; opacity: 0.5; margin: 0 0 12px; text-align: center; }
@@ -110,10 +108,25 @@
         .r-reg { display: block; font-size: 0.72rem; opacity: 0.55; }
         .r-camp { display: block; font-size: 0.95rem; margin-top: 4px; }
         .r-big { font-size: 1rem; }
-        .st-camp { border: 1px solid rgba(255,255,255,0.45); padding: 18px 22px; margin: 0 0 4px; }
-        .st-camp-t { font-size: 0.9rem; letter-spacing: 1px; margin: 0 0 6px; font-weight: 700; }
-        .st-camp-t span:not(.wj) { font-weight: 400; font-size: 0.75rem; opacity: 0.75; margin-left: 10px; }
-        .st-camp-d { font-size: 0.76rem; opacity: 0.75; margin: 0; line-height: 1.8; }
+        .st-first { margin: 22px 0 0; font-size: 0.74rem; letter-spacing: 1px; opacity: 0.7; }
+        .st-btn-sub { background: transparent; color: #fff !important; font-weight: 400; padding: 19px 34px; letter-spacing: 2px; border-color: rgba(255,255,255,0.5); }
+        .st-btn-sub:hover { background: rgba(255,255,255,0.12); border-color: #fff; box-shadow: none; }
+        .st-try { display: grid; grid-template-columns: 1fr 1.15fr; margin: 0 0 110px; border: 1px solid rgba(255,255,255,0.55); }
+        .st-try-l { background: #fff; color: #000; padding: 44px 36px; display: flex; flex-direction: column; justify-content: center; }
+        .st-try-r { padding: 40px 36px; }
+        .st-try-en { font-family: 'Montserrat', sans-serif; font-size: 0.62rem; letter-spacing: 4px; opacity: 0.6; margin: 0 0 12px; }
+        .st-try-t { display: block; width: auto; border: none !important; padding: 0 !important; background: none; font-family: inherit; color: #000; font-size: 1.6rem; font-weight: 400; letter-spacing: 3px; margin: 0 0 18px; text-align: left; }
+        .st-try-p { font-family: 'Montserrat', sans-serif; font-size: 1.25rem; font-weight: 400; line-height: 1.4; margin: 22px 0 0; white-space: nowrap; }
+        .st-try-p small { font-size: 0.72rem; margin-left: 4px; }
+        .st-try-d { font-size: 0.85rem; line-height: 1.95; margin: 0; }
+        .st-try ol { list-style: none; margin: 0 0 28px; padding: 0; }
+        .st-try li { display: flex; gap: 16px; align-items: baseline; padding: 11px 0; font-size: 0.88rem; line-height: 1.7; border-bottom: 1px solid rgba(255,255,255,0.15); }
+        .st-try li > span:first-child { font-family: 'Montserrat', sans-serif; font-size: 0.8rem; opacity: 0.55; }
+        .st-try li p { margin: 0; }
+        .st-try .st-btn { display: block; text-align: center; padding: 18px 10px; }
+        .st-try-n { font-size: 0.7rem; line-height: 1.85; opacity: 0.65; margin: 16px 0 0; }
+        .r-try { display: block; margin-top: 8px; font-size: 0.78rem; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+        @media (max-width: 768px) { .st-try { grid-template-columns: 1fr; margin-bottom: 80px; } .st-try-l, .st-try-r { padding: 30px 22px; } .st-cta-row .st-btn-sub { padding: 15px 10px; } }
         .st-fine b { font-weight: 700; opacity: 1; }
         .st-flow { list-style: none; margin: 0; padding: 0; }
         .st-flow li { display: grid; grid-template-columns: 60px 1fr; gap: 10px; padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.12); }
@@ -129,7 +142,6 @@
             .st-lead { font-size: 0.85rem; text-align: left; }
             .st-btn { display: block; width: 100%; padding: 18px 10px; box-sizing: border-box; }
             .st-cta-row { flex-direction: column; gap: 20px; }
-            .st-camp-badge span:not(.wj) { display: table; margin: 0 auto 8px; }
             .st-sec { margin-bottom: 80px; }
             .st-h { font-size: 1.2rem; margin-bottom: 32px; }
             .st-cards-3, .st-cards-4, .st-steps, .st-price-cards, .st-case-grid { grid-template-columns: 1fr; }
@@ -190,14 +202,33 @@
                 <h1 class="st-title">過ごす時間を、<br>選ばれる理由に。</h1>
                 <p class="st-lead">お客様が施設で過ごす時間を、リール・ショート動画（スマホ縦向きの動画）にして、<br>インスタから予約までの流れを整えます。<br>撮って終わりにせず、予約につながったかまで一緒に確かめます。</p>
                 <div class="st-cta-row">
-                    <a href="contact.html?type=stay" class="st-btn">無料で相談する</a>
-                    <a href="#plans" class="st-link">料金を見る ↓</a>
+                    <a href="contact.html?type=stay-first" class="st-btn">まずは試してみる</a>
+                    <a href="contact.html?type=stay" class="st-btn st-btn-sub">無料で相談する</a>
                 </div>
-                <p class="st-camp-badge"><span>お試しキャンペーン</span>12月31日まで ／ 10,000円〜（税別）</p>
+                <p class="st-first">はじめての1本は 10,000円（税別）。内容を確かめてから決められます。</p>
             </div>
         </section>
 
         <div class="st-wrap">
+
+            <!-- TRY -->
+            <section class="st-try fade-in" id="try">
+                <div class="st-try-l">
+                    <p class="st-try-en">FIRST REEL</p>
+                    <h2 class="st-try-t">はじめての1本</h2>
+                    <p class="st-try-d">お手持ちの写真や動画から、30秒までのリール動画1本と投稿文をつくります。</p>
+                    <p class="st-try-p">10,000<small>円（税別）</small></p>
+                </div>
+                <div class="st-try-r">
+                    <ol>
+                        <li><span>1</span><p>施設名とインスタの URL を送る</p></li>
+                        <li><span>2</span><p>内容とお見積もりを確かめる</p></li>
+                        <li><span>3</span><p>写真や動画を送って、完成を待つ</p></li>
+                    </ol>
+                    <a href="contact.html?type=stay-first" class="st-btn">まずは試してみる</a>
+                    <p class="st-try-n">はじめての施設さまは3本まで。修正は1回まで。撮影もご希望の場合は、1時間 10,000円（2時間から）と交通費が別途かかります。</p>
+                </div>
+            </section>
 
             <!-- PROBLEMS -->
             <section class="st-sec fade-in">
@@ -339,14 +370,11 @@
                 </div>
 
                 <p class="st-plan-g">SPOT｜単発</p>
-                <div class="st-camp">
-                    <p class="st-camp-t">お試しキャンペーン実施中 <span>2026年12月31日まで</span></p>
-                    <p class="st-camp-d">期間中は、下の単発3プランをキャンペーン価格でお受けします。</p>
-                </div>
                 <div class="st-rows">
-                    <div><span class="r-name">1本から<span class="r-desc">写真や動画をご用意いただく場合。リール動画1本 ＋ 投稿文（撮影なし）</span></span><span class="r-price"><span class="r-reg">通常 30,000円〜</span><span class="r-camp">キャンペーン 10,000円〜</span></span></div>
-                    <div><span class="r-name">撮影して2本<span class="r-desc">半日の撮影 ＋ リール動画2本 ＋ 投稿の案</span></span><span class="r-price"><span class="r-reg">通常 140,000円〜</span><span class="r-camp">キャンペーン 50,000円〜</span></span></div>
-                    <div><span class="r-name">過ごす1日を撮る<span class="r-desc">お客様の過ごす1日（チェックインから翌朝まで）を約5時間で撮影 ＋ リール動画3本 ＋ 掲載用の写真10点 ＋ 投稿後の振り返り</span></span><span class="r-price"><span class="r-reg">通常 220,000円〜</span><span class="r-camp">キャンペーン 80,000円〜</span></span></div>
+                    <div class="r-rec"><span class="r-name">はじめての1本<span class="r-badge">まずはここから</span><span class="r-desc">写真や動画をご用意いただく場合。30秒までのリール動画1本 ＋ 投稿文。修正は1回まで。はじめての施設さまは3本までこの価格です。撮影もご希望の場合は、別途 10,000円／時間（2時間から）</span></span><span class="r-price r-big">1本 10,000円<a href="contact.html?type=stay-first" class="r-try">試してみる →</a></span></div>
+                    <div><span class="r-name">1本から<span class="r-desc">写真や動画をご用意いただく場合。リール動画1本 ＋ 投稿文（撮影なし）。4本目からはこちらの価格です</span></span><span class="r-price r-big">30,000円〜</span></div>
+                    <div><span class="r-name">撮影して2本<span class="r-desc">半日の撮影 ＋ リール動画2本 ＋ 投稿の案</span></span><span class="r-price r-big">140,000円〜</span></div>
+                    <div><span class="r-name">過ごす1日を撮る<span class="r-desc">お客様の過ごす1日（チェックインから翌朝まで）を約5時間で撮影 ＋ リール動画3本 ＋ 掲載用の写真10点 ＋ 投稿後の振り返り</span></span><span class="r-price r-big">220,000円〜</span></div>
                 </div>
 
                 <p class="st-plan-g">MONTHLY｜継続</p>
@@ -356,7 +384,7 @@
                     <div class="r-rec"><span class="r-name">LOOP 月10本<span class="r-badge">おすすめ</span><span class="r-desc">撮影込み。月10本の制作 ＋ 何をどの順番で投稿するかの計画 ＋ 1本ごとの数字の振り返り ＋ 月1回のまとめと改善のご提案。予約につながったかまで確かめます</span></span><span class="r-price"><span class="r-reg">通常 月500,000円</span><span class="r-camp">最初の3ヶ月は 月400,000円</span></span></div>
                     <div><span class="r-name">LOOP 月5本<span class="r-desc">撮影込み。費用を抑えて始めたい施設さま向け。内容は月10本と同じで、本数が5本です</span></span><span class="r-price"><span class="r-reg">通常 月300,000円</span><span class="r-camp">最初の3ヶ月は 月250,000円</span></span></div>
                 </div>
-                <p class="st-fine">最初の3ヶ月（季節プランは最初の季節）の価格でのご契約は、3ヶ月からとなります。<br>LOOP には、当社が運営するカルチャーメディアでの取材・掲載が含まれます（内容は公開前にご確認いただき、投稿には「PR」と表記します）。<br>LOOP には、提携する発信者によるコラボ投稿も含まれます（本数と発信者は、ご契約内容に応じてご提案します）。<br>LOOP は撮影込みです。撮影の回数と時間は、ご契約時に施設ごとに決めます。BUILD・季節プランの撮影は、内容に応じて別途お見積もりします。<br>月額プランの動画は、1分前後までのリール・ショート動画（スマホ縦向きの動画）です。HP の改善・制作は別途ご相談ください。<br>キャンペーン価格・最初の3ヶ月の価格は先着順でご案内しており、枠がなくなり次第終了します。<br>交通費は別途ご請求します。</p>
+                <p class="st-fine">最初の3ヶ月（季節プランは最初の季節）の価格でのご契約は、3ヶ月からとなります。<br>LOOP には、当社が運営するカルチャーメディアでの取材・掲載が含まれます（内容は公開前にご確認いただき、投稿には「PR」と表記します）。<br>LOOP には、提携する発信者によるコラボ投稿も含まれます（本数と発信者は、ご契約内容に応じてご提案します）。<br>LOOP は撮影込みです。撮影の回数と時間は、ご契約時に施設ごとに決めます。BUILD・季節プランの撮影は、内容に応じて別途お見積もりします。<br>月額プランの動画は、1分前後までのリール・ショート動画（スマホ縦向きの動画）です。HP の改善・制作は別途ご相談ください。<br>最初の3ヶ月の価格は先着順でご案内しており、枠がなくなり次第終了します。<br>交通費は別途ご請求します。</p>
             </section>
 
             <!-- FLOW -->
@@ -376,12 +404,15 @@
             <section class="st-cta-box st-cta-final fade-in">
                 <p class="st-cta-t">ご予算に合わせた内容のご提案も承ります。</p>
                 <p class="st-body">お見積もり・ご相談は無料です。3営業日以内に担当者よりご連絡いたします。</p>
-                <a href="contact.html?type=stay" class="st-btn">無料で相談する</a>
+                <div class="st-cta-row">
+                    <a href="contact.html?type=stay-first" class="st-btn">まずは試してみる</a>
+                    <a href="contact.html?type=stay" class="st-btn st-btn-sub">無料で相談する</a>
+                </div>
             </section>
 
         </div>
 
-        <a href="contact.html?type=stay" class="st-float" aria-label="無料で相談する">無料で相談する</a>
+        <a href="contact.html?type=stay-first" class="st-float">まずは試してみる</a>
     </main>
 
     <footer>
@@ -398,15 +429,16 @@
 
 
     <script src="https://unpkg.com/@studio-freight/lenis@1.0.29/dist/lenis.min.js"></script>
-    <script src="script.js?v=20261116"></script>
+    <script src="script.js?v=20270101"></script>
     <script>
     (function () {
-        var f = document.querySelector('.st-float'), hero = document.querySelector('.st-hero'), fin = document.querySelector('.st-cta-final');
+        var f = document.querySelector('.st-float'), hero = document.querySelector('.st-hero'), fin = document.querySelector('.st-cta-final'), tr = document.querySelector('.st-try');
         if (!f || !hero) return;
         function upd() {
             var past = hero.getBoundingClientRect().bottom < 0;
             var nearEnd = fin && fin.getBoundingClientRect().top < window.innerHeight;
-            f.classList.toggle('on', past && !nearEnd);
+            var r = tr && tr.getBoundingClientRect(), onTry = r && r.top < window.innerHeight && r.bottom > 0;
+            f.classList.toggle('on', past && !nearEnd && !onTry);
         }
         window.addEventListener('scroll', upd, { passive: true }); upd();
     })();
