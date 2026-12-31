@@ -311,13 +311,16 @@ document.addEventListener("DOMContentLoaded", function() {
         const type = new URLSearchParams(location.search).get('type');
         const presets = {
             read: ['無料の発信診断（READ）の申し込み', '見てほしいアカウント・URL:\n\n業種・お店の名前:\n\n気になっていること(任意):\n'],
-            stay: ['宿泊・日帰り滞在施設向け支援について', '施設名:\n\nInstagram・HP の URL:\n\nご希望(予約までの流れチェック〈無料〉/ お試しキャンペーン / 継続のご相談 など):\n\n気になっていること(任意):\n']
+            'stay-first': ['はじめての1本（宿泊・日帰り滞在施設）', '施設名:\n\nInstagram・HP の URL:\n\n使える写真や動画(ある / ない / 相談したい):\n'],
+            stay: ['宿泊・日帰り滞在施設向け支援について', '施設名:\n\nInstagram・HP の URL:\n\nご希望(READ〈無料〉/ はじめての1本 / 単発のご相談 / 継続のご相談 など):\n\n気になっていること(任意):\n']
         };
         if (!presets[type]) return;
         const cat = document.getElementById('category');
         const msg = document.getElementById('message');
         if (cat) cat.value = presets[type][0];
         if (msg && !msg.value) msg.value = presets[type][1];
+        const note = document.getElementById('first-note');
+        if (note && type === 'stay-first') note.hidden = false;
     })();
     const btnConfirm = document.getElementById('btn-confirm');
     const btnBack = document.getElementById('btn-back');
